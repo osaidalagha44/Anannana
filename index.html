@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>استعلام راتب</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .welcome {
+      font-size: 2em;
+      animation: fadeIn 2s ease-in-out;
+      margin-bottom: 20px;
+    }
+
+    .input-box {
+      margin-top: 20px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      font-size: 18px;
+      text-align: center;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #ff9800;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .countdown {
+      font-size: 2em;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- شاشة البداية -->
+  <div id="welcome-screen">
+    <div class="welcome">✨ أهلا بك في نظام الاستعلام عن الراتب ✨</div>
+    <button onclick="enterSite()">دخول</button>
+  </div>
+
+  <!-- شاشة الاستعلام -->
+  <div id="main-screen" class="hidden">
+    <h2>استعلام راتب</h2>
+    <div class="input-box">
+      <input type="text" id="salaryCode" placeholder="اكتب كود الاستعلام هنا">
+      <br>
+      <button onclick="checkCode()">استعلام</button>
+    </div>
+  </div>
+
+  <!-- شاشة النتيجة -->
+  <div id="result-screen" class="hidden">
+    <h2>سينزل راتبك بعد 22 ساعة من الآن</h2>
+    <div id="countdown" class="countdown"></div>
+  </div>
+
+  <script>
+    function enterSite() {
+      document.getElementById("welcome-screen").classList.add("hidden");
+      document.getElementById("main-screen").classList.remove("hidden");
+    }
+
+    function checkCode() {
+      let code = document.getElementById("salaryCode").value;
+      let validCodes = ["20390", "297373", "273773", "4837378"];
+      
+      if (validCodes.includes(code)) {
+        document.getElementById("main-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.remove("hidden");
+        startCountdown(22 * 60 * 60); // 22 ساعة بالثواني
+      } else {
+        alert("الكود غير صحيح ❌");
+      }
+    }
+
+    function startCountdown(seconds) {
+      let countdownElement = document.getElementById("countdown");
+      
+      function updateCountdown() {
+        let hours = Math.floor(seconds / 3600);
+        let minutes = Math.floor((seconds % 3600) / 60);
+        let secs = seconds % 60;
+
+        countdownElement.innerHTML =
+          `${hours.toString().padStart(2, "0")}:` +
+          `${minutes.toString().padStart(2, "0")}:` +
+          `${secs.toString().padStart(2, "0")}`;
+
+        if (seconds > 0) {
+          seconds--;
+          setTimeout(updateCountdown, 1000);
+        }
+      }
+
+      updateCountdown();
+    }
+  </script>
+</body>
+</html>
